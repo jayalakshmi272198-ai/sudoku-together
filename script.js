@@ -668,3 +668,16 @@ function backToHome() {
     document.querySelector(".puzzle-icon").style.display = "block";
     document.querySelector(".footer-text").style.display = "block";
 }
+function generateRoomCode() {
+    const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "";
+
+    for (let i = 0; i < 6; i++) {
+        code += characters.charAt(
+            Math.floor(Math.random() * characters.length)
+        );
+    }
+
+    return code;
+}
+console.log("Test room code:", generateRoomCode());
