@@ -1,24 +1,44 @@
 
 // SUDOKU TOGETHER 💗
 
-// CREATE ROOM
-function createRoom() {
+// SHOW DIFFICULTY OPTIONS
 
-    // Generate a 6-digit room code
+function showDifficulty() {
+
+    document.getElementById(
+        "difficulty-section"
+    ).style.display = "block";
+
+}
+
+
+// CREATE ROOM
+
+function createRoom(difficulty) {
+
+    // Generate a six-digit room code
+
     const roomCode = Math.floor(
         100000 + Math.random() * 900000
     );
 
+    // Display room information
+
     alert(
-        "Your room is created! 🎀\n" +
-        "Room Code: " + roomCode
+        "Your room is created! 🎀\n\n" +
+        "Room Code: " + roomCode + "\n" +
+        "Difficulty: " + difficulty + "\n\n" +
+        "Invite your friend!"
     );
 
     console.log("Room Code:", roomCode);
+    console.log("Difficulty:", difficulty);
+
 }
 
 
 // JOIN ROOM
+
 function joinRoom() {
 
     const roomCode = prompt(
@@ -38,4 +58,5 @@ function joinRoom() {
         alert("Please enter a room code!");
 
     }
+
 }
