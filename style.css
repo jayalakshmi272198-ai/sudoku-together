@@ -101,3 +101,90 @@ header p {
     margin-bottom: 0;
     color: #b39ab3;
 }
+
+/* DIFFICULTY SELECTION */
+
+#difficulty-section {
+    margin-top: 30px;
+    animation: fadeIn 0.4s ease;
+}
+
+#difficulty-section h2 {
+    color: #c65d91;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.difficulty-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.difficulty-options button {
+    padding: 18px 10px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* EASY */
+
+.difficulty-options button:nth-child(1) {
+    background: #e4f5e8;
+    color: #39875a;
+    border-color: #b8e3c5;
+}
+
+/* MEDIUM */
+
+.difficulty-options button:nth-child(2) {
+    background: #fff1d6;
+    color: #b47b25;
+    border-color: #f4d99d;
+}
+
+/* HARD */
+
+.difficulty-options button:nth-child(3) {
+    background: #ffe5e8;
+    color: #c65370;
+    border-color: #f5bdc8;
+}
+
+/* EXTREME */
+
+.difficulty-options button:nth-child(4) {
+    background: #eae2fa;
+    color: #8058b5;
+    border-color: #d0bdec;
+}
+
+/* HOVER EFFECT */
+
+.difficulty-options button:hover {
+    transform: translateY(-3px);
+}
+
+/* CLICK EFFECT */
+
+.difficulty-options button:active {
+    transform: scale(0.96);
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
