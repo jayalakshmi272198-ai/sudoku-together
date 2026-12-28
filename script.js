@@ -654,3 +654,15 @@ function togglePause() {
         pauseButton.textContent = "▶️ Resume";
     }
 }
+function backToHome() {
+    stopTimer();
+
+    document.getElementById("game-section").style.display = "none";
+    document.getElementById("difficulty-section").style.display = "none";
+
+    document.querySelector(".welcome-card > h2").style.display = "block";
+    document.querySelector(".welcome-card > p").style.display = "block";
+    document.querySelector(".buttons").style.display = "flex";
+    document.querySelector(".puzzle-icon").style.display = "block";
+    document.querySelector(".footer-text").style.display = "block";
+}
