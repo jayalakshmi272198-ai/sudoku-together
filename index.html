@@ -27,15 +27,47 @@
             and lots of fun.
         </p>
 
-        <div class="buttons">
-            <button onclick="createRoom()">
-    Create Room
-</button>
+        
+<div class="buttons">
 
-<button onclick="joinRoom()">
-    Join Room
-</button>
-        </div>
+    <button onclick="showDifficulty()">
+        Create Room 💗
+    </button>
+
+    <button onclick="joinRoom()">
+        Join Room ♡
+    </button>
+
+</div>
+
+<!-- DIFFICULTY SELECTION -->
+
+<div id="difficulty-section" style="display: none;">
+
+    <h2>Choose your difficulty 🎀</h2>
+
+    <div class="difficulty-options">
+
+        <button onclick="createRoom('Easy')">
+            🌱 Easy
+        </button>
+
+        <button onclick="createRoom('Medium')">
+            🌼 Medium
+        </button>
+
+        <button onclick="createRoom('Hard')">
+            🔥 Hard
+        </button>
+
+        <button onclick="createRoom('Extreme')">
+            👑 Extreme
+        </button>
+
+    </div>
+
+</div>
+
 
         <p class="footer-text">
             Made for puzzle-loving friends ♡
