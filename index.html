@@ -27,81 +27,103 @@
             and lots of fun.
         </p>
 
-        
-<div class="buttons">
+        <div class="buttons">
 
-    <button onclick="showDifficulty()">
-        Create Room 💗
-    </button>
+            <button onclick="showDifficulty()">
+                Create Room 💗
+            </button>
 
-    <button onclick="joinRoom()">
-        Join Room ♡
-    </button>
+            <button onclick="joinRoom()">
+                Join Room ♡
+            </button>
 
-</div>
+        </div>
 
-<!-- DIFFICULTY SELECTION -->
+        <!-- DIFFICULTY SELECTION -->
 
-<div id="difficulty-section" style="display: none;">
+        <div id="difficulty-section" style="display: none;">
 
-    <h2>Choose your difficulty 🎀</h2>
+            <h2>Choose your difficulty 🎀</h2>
 
-    <div class="difficulty-options">
+            <div class="difficulty-options">
 
-        <button onclick="createRoom('Easy')">
-            🌱 Easy
-        </button>
+                <button onclick="createRoom('Easy')">
+                    🌱 Easy
+                </button>
 
-        <button onclick="createRoom('Medium')">
-            🌼 Medium
-        </button>
+                <button onclick="createRoom('Medium')">
+                    🌼 Medium
+                </button>
 
-        <button onclick="createRoom('Hard')">
-            🔥 Hard
-        </button>
+                <button onclick="createRoom('Hard')">
+                    🔥 Hard
+                </button>
 
-        <button onclick="createRoom('Extreme')">
-            👑 Extreme
-        </button>
+                <button onclick="createRoom('Extreme')">
+                    👑 Extreme
+                </button>
 
-    </div>
+            </div>
 
-</div>
-
+        </div>
 
         <p class="footer-text">
             Made for puzzle-loving friends ♡
         </p>
 
-<!-- SUDOKU GAME AREA -->
-<div id="game-section" style="display: none;">
-    <h2>Let's Play Sudoku! 🧩</h2>
-    <p id="game-difficulty"></p>
+        <!-- SUDOKU GAME AREA -->
 
-    <div class="game-info">
-        <span>⏱️ <span id="timer">00:00</span></span>
-        <span>💗 Mistakes: <span id="mistakes">0</span></span>
-    </div>
+        <div id="game-section" style="display: none;">
 
-    <div id="sudoku-grid"></div>
+            <h2>Let's Play Sudoku! 🧩</h2>
 
-    <div class="number-pad">
-        <button onclick="enterNumber(1)">1</button>
-        <button onclick="enterNumber(2)">2</button>
-        <button onclick="enterNumber(3)">3</button>
-        <button onclick="enterNumber(4)">4</button>
-        <button onclick="enterNumber(5)">5</button>
-        <button onclick="enterNumber(6)">6</button>
-        <button onclick="enterNumber(7)">7</button>
-        <button onclick="enterNumber(8)">8</button>
-        <button onclick="enterNumber(9)">9</button>
-        <button onclick="eraseCell()">⌫</button>
-    </div>
+            <p id="game-difficulty"></p>
 
-    <p id="game-message"></p>
-</div>
+            <div class="game-info">
+                <span>⏱️ <span id="timer">00:00</span></span>
+                <span>💗 Mistakes: <span id="mistakes">0</span></span>
+            </div>
+
+            <!-- GAME CONTROLS -->
+
+            <div class="game-controls">
+
+                <button onclick="newGame()">
+                    🔄 New Game
+                </button>
+
+                <button onclick="restartGame()">
+                    ↩️ Restart
+                </button>
+
+                <button id="pause-button" onclick="togglePause()">
+                    ⏸️ Pause
+                </button>
+
+            </div>
+
+            <div id="sudoku-grid"></div>
+
+            <div class="number-pad">
+                <button onclick="enterNumber(1)">1</button>
+                <button onclick="enterNumber(2)">2</button>
+                <button onclick="enterNumber(3)">3</button>
+                <button onclick="enterNumber(4)">4</button>
+                <button onclick="enterNumber(5)">5</button>
+                <button onclick="enterNumber(6)">6</button>
+                <button onclick="enterNumber(7)">7</button>
+                <button onclick="enterNumber(8)">8</button>
+                <button onclick="enterNumber(9)">9</button>
+                <button onclick="eraseCell()">⌫</button>
+            </div>
+
+            <p id="game-message"></p>
+
+        </div>
 
     </main>
-<script src="script.js"></script>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
