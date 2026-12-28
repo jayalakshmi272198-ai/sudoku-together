@@ -188,3 +188,80 @@ header p {
         transform: translateY(0);
     }
 }
+
+/* SUDOKU GAME AREA */
+#game-section {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+#sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 1;
+    margin: 20px auto;
+    border: 2px solid #59445c;
+}
+
+.sudoku-cell {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #e5cbd8;
+    background: #fffafd;
+    color: #59445c;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.sudoku-cell:nth-child(3n) {
+    border-right: 2px solid #59445c;
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid #59445c;
+}
+
+.sudoku-cell.selected {
+    background: #fbd6e5;
+}
+
+.sudoku-cell.given {
+    background: #f3e8f1;
+    font-weight: bold;
+}
+
+.number-pad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-width: 360px;
+    margin: 15px auto;
+}
+
+.number-pad button {
+    padding: 12px 5px;
+    border: none;
+    border-radius: 12px;
+    background: #f8d7e8;
+    color: #59445c;
+    font-size: 18px;
+}
+
+#game-message {
+    margin: 15px;
+    color: #a64d79;
+}
