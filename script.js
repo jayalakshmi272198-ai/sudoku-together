@@ -588,34 +588,14 @@ function checkWin() {
 // =====================================
 
 function startTimer() {
+    stopTimer();
 
-    clearInterval(timerInterval);
+    if (isPaused || gameCompleted) return;
 
-    seconds = 0;
-
-    updateTimerDisplay();
-
-    timerInterval = setInterval(function () {
-
+    timerInterval = setInterval(() => {
         seconds++;
-
         updateTimerDisplay();
-
     }, 1000);
-
-}
-
-
-// =====================================
-// STOP TIMER
-// =====================================
-
-function stopTimer() {
-
-    clearInterval(timerInterval);
-
-    timerInterval = null;
-
 }
 
 
@@ -635,4 +615,42 @@ function updateTimerDisplay() {
 
         String(remainingSeconds).padStart(2, "0");
 
+}
+function newGame() {
+    createRoom(currentDifficulty);
+}
+function restartGame() {
+    if (!originalPuzzle.length) return;
+
+    puzzle = originalPuzzle.map(row => [...row]);
+
+    mistakes = 0;
+    seconds = 0;
+    selectedCell = null;
+    gameCompleted = false;
+    isPaused = false;
+
+    document.getElementById("mistakes").textContent = mistakes;
+    document.getElementById("game-message").textContent = "";
+
+    const pauseButton = document.getElementById("pause-button");
+    pauseButton.textContent = "⏸️ Pause";
+
+    displayPuzzle();
+    startTimer();
+}
+function togglePause() {
+    if (gameCompleted) return;
+
+    const pauseButton = document.getElementById("pause-button");
+
+    if (isPaused) {
+        isPaused = false;
+        pauseButton.textContent = "⏸️ Pause";
+        startTimer();
+    } else {
+        isPaused = true;
+        stopTimer();
+        pauseButton.textContent = "▶️ Resume";
+    }
 }
