@@ -310,3 +310,22 @@ header p {
 #pause-button:hover {
     background: #d9c8f2;
 }
+/* BACK TO HOME */
+
+.back-home-button {
+    margin: 18px auto;
+    padding: 11px 22px;
+    background: #f3d9e8;
+    color: #8b3d65;
+    border: 2px solid #eab4cf;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.back-home-button:hover {
+    background: #eabbd4;
+    transform: translateY(-2px);
+}
