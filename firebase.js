@@ -1,7 +1,13 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
-    getDatabase
+    getDatabase,
+    ref,
+    set,
+    get,
+    update,
+    onValue,
+    runTransaction
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
 import {
@@ -25,7 +31,17 @@ const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
 const auth = getAuth(app);
+window.firebaseDB = database;
+window.firebaseAuth = auth;
 
+window.firebaseTools = {
+    ref,
+    set,
+    get,
+    update,
+    onValue,
+    runTransaction
+};
 window.firebaseReady = signInAnonymously(auth)
     .then((userCredential) => {
         console.log("Firebase connected!");
