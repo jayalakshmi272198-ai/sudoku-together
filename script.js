@@ -20,6 +20,8 @@ let gameCompleted = false;
 let originalPuzzle = [];
 let currentDifficulty = "Easy";
 let isPaused = false;
+let currentRoomCode = null;
+let currentPlayerRole = null;
 // =====================================
 // SHUFFLE ARRAY
 // =====================================
