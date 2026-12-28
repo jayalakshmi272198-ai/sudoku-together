@@ -17,7 +17,9 @@ let seconds = 0;
 let timerInterval = null;
 let gameCompleted = false;
 
-
+let originalPuzzle = [];
+let currentDifficulty = "Easy";
+let isPaused = false;
 // =====================================
 // SHUFFLE ARRAY
 // =====================================
@@ -63,7 +65,124 @@ function shuffledIndexes() {
 // GENERATE SUDOKU
 // =====================================
 
-function generateSudoku() {
+
+ // =====================================
+ // CHECK NUMBER OF SOLUTIONS
+ // =====================================
+
+function getCandidates(board, row, col) {
+
+    const candidates = [];
+
+    for (let number = 1; number <= 9; number++) {
+
+        let valid = true;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (board[row][i] === number ||
+                board[i][col] === number) {
+
+                valid = false;
+                break;
+
+            }
+
+        }
+
+        const boxRow = Math.floor(row / 3) * 3;
+        const boxCol = Math.floor(col / 3) * 3;
+
+        for (let r = boxRow; r < boxRow + 3; r++) {
+
+            for (let c = boxCol; c < boxCol + 3; c++) {
+
+                if (board[r][c] === number) {
+                    valid = false;
+                }
+
+            }
+
+        }
+
+        if (valid) candidates.push(number);
+
+    }
+
+    return candidates;
+
+}
+
+
+// Count solutions (stop after finding 2)
+function countSolutions(board, limit = 2) {
+
+    let bestRow = -1;
+    let bestCol = -1;
+    let bestCandidates = null;
+
+    // Find the empty cell with fewest candidates
+    for (let row = 0; row < 9; row++) {
+
+        for (let col = 0; col < 9; col++) {
+
+            if (board[row][col] === 0) {
+
+                const candidates =
+                    getCandidates(board, row, col);
+
+                if (candidates.length === 0) {
+                    return 0;
+                }
+
+                if (
+                    bestCandidates === null ||
+                    candidates.length < bestCandidates.length
+                ) {
+
+                    bestRow = row;
+                    bestCol = col;
+                    bestCandidates = candidates;
+
+                }
+
+            }
+
+        }
+
+    }
+
+    // No empty cells means one complete solution
+    if (bestRow === -1) {
+        return 1;
+    }
+
+    let solutions = 0;
+
+    for (const number of bestCandidates) {
+
+        board[bestRow][bestCol] = number;
+
+        solutions += countSolutions(board, limit - solutions);
+
+        board[bestRow][bestCol] = 0;
+
+        if (solutions >= limit) {
+            return solutions;
+        }
+
+    }
+
+    return solutions;
+
+}
+
+
+// =====================================
+// GENERATE DIFFICULTY-BASED PUZZLE
+// =====================================
+
+function generateSudoku(difficulty = "Easy") {
 
     const numbers = shuffle([1,2,3,4,5,6,7,8,9]);
 
@@ -85,30 +204,62 @@ function generateSudoku() {
 
     });
 
-    // Copy solution into puzzle
+    // Copy solution
 
     puzzle = solution.map(row => [...row]);
 
-    // Remove 40 numbers
+    // Difficulty settings
+
+    const removalTargets = {
+        Easy: 35,
+        Medium: 40,
+        Hard: 45,
+        Extreme: 50
+    };
+
+    const target = removalTargets[difficulty] ?? 35;
+
+    // Shuffle all cell positions
+
+    const positions = shuffle(
+        Array.from({ length: 81 }, (_, i) => i)
+    );
 
     let removed = 0;
 
-    while (removed < 40) {
+    // Remove numbers only when one solution remains
 
-        const row = Math.floor(Math.random() * 9);
-        const col = Math.floor(Math.random() * 9);
+    for (const position of positions) {
 
-        if (puzzle[row][col] !== 0) {
+        if (removed >= target) break;
 
-            puzzle[row][col] = 0;
+        const row = Math.floor(position / 9);
+        const col = position % 9;
+
+        const backup = puzzle[row][col];
+
+        puzzle[row][col] = 0;
+
+        const testBoard = puzzle.map(r => [...r]);
+
+        if (countSolutions(testBoard) === 1) {
 
             removed++;
+
+        } else {
+
+            puzzle[row][col] = backup;
 
         }
 
     }
 
+    console.log(
+        difficulty + " puzzle generated. Numbers removed: " + removed
+    );
+
 }
+
 
 
 // =====================================
@@ -152,8 +303,11 @@ function createRoom(difficulty) {
 
     // Generate new puzzle
 
-    generateSudoku();
-
+    generateSudoku(difficulty);
+    
+  currentDifficulty = difficulty;
+originalPuzzle = puzzle.map(row => [...row]);
+isPaused = false;
     // Create board
 
     createGrid();
