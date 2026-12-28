@@ -4,6 +4,11 @@ import {
     getDatabase
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
+import {
+    getAuth,
+    signInAnonymously
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyAwF08wot7niKPcOZedrKWaTDCBRG6nqgY",
@@ -19,4 +24,18 @@ const app = initializeApp(firebaseConfig);
 
 const database = getDatabase(app);
 
-export { app, database };
+const auth = getAuth(app);
+
+window.firebaseReady = signInAnonymously(auth)
+    .then((userCredential) => {
+        console.log("Firebase connected!");
+        console.log("Player authenticated!");
+
+        return userCredential.user;
+    })
+    .catch((error) => {
+        console.error("Firebase authentication error:", error);
+        throw error;
+    });
+
+export { app, database, auth };
