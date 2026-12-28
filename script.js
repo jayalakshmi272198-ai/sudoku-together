@@ -290,6 +290,12 @@ function createRoom(difficulty) {
 
     document.getElementById("game-difficulty").textContent =
         "Difficulty: " + difficulty;
+    currentRoomCode = generateRoomCode();
+
+document.getElementById("room-code").textContent =
+    currentRoomCode;
+
+document.getElementById("room-info").style.display = "block";
 
     // Reset variables
 
@@ -681,4 +687,15 @@ function generateRoomCode() {
     return code;
 }
 
-console.log("Test room code:", generateRoomCode());
+function copyRoomCode() {
+    navigator.clipboard.writeText(currentRoomCode)
+        .then(() => {
+            document.getElementById("game-message").textContent =
+                "Room code copied! Share it with your friend 💗";
+        })
+        .catch(() => {
+            document.getElementById("game-message").textContent =
+                "Please copy this code manually: " + currentRoomCode;
+        });
+}
+
