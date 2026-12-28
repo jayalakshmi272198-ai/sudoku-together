@@ -5,45 +5,110 @@
 
 
 // =====================================
-// SUDOKU PUZZLE DATA
-// =====================================
-
-const easyPuzzle = [
-    [5, 3, 0, 0, 7, 0, 0, 0, 0],
-    [6, 0, 0, 1, 9, 5, 0, 0, 0],
-    [0, 9, 8, 0, 0, 0, 0, 6, 0],
-    [8, 0, 0, 0, 6, 0, 0, 0, 3],
-    [4, 0, 0, 8, 0, 3, 0, 0, 1],
-    [7, 0, 0, 0, 2, 0, 0, 0, 6],
-    [0, 6, 0, 0, 0, 0, 2, 8, 0],
-    [0, 0, 0, 4, 1, 9, 0, 0, 5],
-    [0, 0, 0, 0, 8, 0, 0, 7, 9]
-];
-
-const easySolution = [
-    [5, 3, 4, 6, 7, 8, 9, 1, 2],
-    [6, 7, 2, 1, 9, 5, 3, 4, 8],
-    [1, 9, 8, 3, 4, 2, 5, 6, 7],
-    [8, 5, 9, 7, 6, 1, 4, 2, 3],
-    [4, 2, 6, 8, 5, 3, 7, 9, 1],
-    [7, 1, 3, 9, 2, 4, 8, 5, 6],
-    [9, 6, 1, 5, 3, 7, 2, 8, 4],
-    [2, 8, 7, 4, 1, 9, 6, 3, 5],
-    [3, 4, 5, 2, 8, 6, 1, 7, 9]
-];
-
-
-// =====================================
 // GAME VARIABLES
 // =====================================
 
 let selectedCell = null;
 let puzzle = [];
-let solution = easySolution;
+let solution = [];
 
 let mistakes = 0;
 let seconds = 0;
 let timerInterval = null;
+let gameCompleted = false;
+
+
+// =====================================
+// SHUFFLE ARRAY
+// =====================================
+
+function shuffle(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] =
+        [result[j], result[i]];
+
+    }
+
+    return result;
+
+}
+
+
+// =====================================
+// GENERATE SHUFFLED INDEXES
+// =====================================
+
+function shuffledIndexes() {
+
+    const groups = shuffle([0, 1, 2]);
+
+    return groups.flatMap(group => {
+
+        const offsets = shuffle([0, 1, 2]);
+
+        return offsets.map(offset => group * 3 + offset);
+
+    });
+
+}
+
+
+// =====================================
+// GENERATE SUDOKU
+// =====================================
+
+function generateSudoku() {
+
+    const numbers = shuffle([1,2,3,4,5,6,7,8,9]);
+
+    const rows = shuffledIndexes();
+    const cols = shuffledIndexes();
+
+    // Generate complete solution
+
+    solution = rows.map(row => {
+
+        return cols.map(col => {
+
+            const index =
+                (row * 3 + Math.floor(row / 3) + col) % 9;
+
+            return numbers[index];
+
+        });
+
+    });
+
+    // Copy solution into puzzle
+
+    puzzle = solution.map(row => [...row]);
+
+    // Remove 40 numbers
+
+    let removed = 0;
+
+    while (removed < 40) {
+
+        const row = Math.floor(Math.random() * 9);
+        const col = Math.floor(Math.random() * 9);
+
+        if (puzzle[row][col] !== 0) {
+
+            puzzle[row][col] = 0;
+
+            removed++;
+
+        }
+
+    }
+
+}
 
 
 // =====================================
@@ -52,7 +117,8 @@ let timerInterval = null;
 
 function showDifficulty() {
 
-    document.getElementById("difficulty-section").style.display = "block";
+    document.getElementById("difficulty-section").style.display =
+        "block";
 
 }
 
@@ -63,31 +129,39 @@ function showDifficulty() {
 
 function createRoom(difficulty) {
 
-    document.getElementById("difficulty-section").style.display = "none";
+    document.getElementById("difficulty-section").style.display =
+        "none";
 
-    document.getElementById("game-section").style.display = "block";
+    document.getElementById("game-section").style.display =
+        "block";
 
     document.getElementById("game-difficulty").textContent =
         "Difficulty: " + difficulty;
 
-    // Reset game variables
+    // Reset variables
+
     mistakes = 0;
     seconds = 0;
     selectedCell = null;
+    gameCompleted = false;
 
     document.getElementById("mistakes").textContent = mistakes;
 
     document.getElementById("game-message").textContent =
         "Your Sudoku board is ready! 💗";
 
-    // Select puzzle
-    solution = easySolution;
+    // Generate new puzzle
 
-    // Create and display board
+    generateSudoku();
+
+    // Create board
+
     createGrid();
+
     displayPuzzle();
 
     // Start timer
+
     startTimer();
 
 }
@@ -99,7 +173,9 @@ function createRoom(difficulty) {
 
 function joinRoom() {
 
-    const roomCode = prompt("Enter your friend's room code:");
+    const roomCode = prompt(
+        "Enter your friend's room code:"
+    );
 
     if (roomCode && roomCode.trim() !== "") {
 
@@ -119,7 +195,7 @@ function joinRoom() {
 
 
 // =====================================
-// CREATE 9 × 9 SUDOKU GRID
+// CREATE 9 × 9 GRID
 // =====================================
 
 function createGrid() {
@@ -135,12 +211,15 @@ function createGrid() {
             const cell = document.createElement("button");
 
             cell.className = "sudoku-cell";
+
             cell.type = "button";
 
             cell.dataset.row = row;
             cell.dataset.col = col;
 
             cell.addEventListener("click", function () {
+
+                if (gameCompleted) return;
 
                 selectCell(cell);
 
@@ -180,6 +259,8 @@ function selectCell(cell) {
 
 function enterNumber(number) {
 
+    if (gameCompleted) return;
+
     if (!selectedCell) {
 
         document.getElementById("game-message").textContent =
@@ -209,11 +290,12 @@ function enterNumber(number) {
 
 function checkNumber(number) {
 
-    if (!selectedCell) return;
+    if (!selectedCell || gameCompleted) return;
 
     if (selectedCell.classList.contains("given")) return;
 
     const row = Number(selectedCell.dataset.row);
+
     const col = Number(selectedCell.dataset.col);
 
     if (number === solution[row][col]) {
@@ -231,7 +313,8 @@ function checkNumber(number) {
 
         mistakes++;
 
-        document.getElementById("mistakes").textContent = mistakes;
+        document.getElementById("mistakes").textContent =
+            mistakes;
 
         selectedCell.classList.add("wrong");
 
@@ -248,6 +331,8 @@ function checkNumber(number) {
 // =====================================
 
 function eraseCell() {
+
+    if (gameCompleted) return;
 
     if (!selectedCell) {
 
@@ -282,20 +367,23 @@ function eraseCell() {
 
 function displayPuzzle() {
 
-    puzzle = easyPuzzle.map(row => [...row]);
-
     const cells = document.querySelectorAll(".sudoku-cell");
 
     cells.forEach(cell => {
 
         const row = Number(cell.dataset.row);
+
         const col = Number(cell.dataset.col);
 
         const value = puzzle[row][col];
 
         cell.textContent = value === 0 ? "" : value;
 
-        cell.classList.remove("given", "wrong", "selected");
+        cell.classList.remove(
+            "given",
+            "wrong",
+            "selected"
+        );
 
         if (value !== 0) {
 
@@ -316,19 +404,20 @@ function checkWin() {
 
     const cells = document.querySelectorAll(".sudoku-cell");
 
-    let completed = true;
+    const completed = Array.from(cells).every(cell => {
 
-    cells.forEach(cell => {
-
-        if (cell.textContent === "") {
-
-            completed = false;
-
-        }
+        return Number(cell.textContent) ===
+            solution[
+                Number(cell.dataset.row)
+            ][
+                Number(cell.dataset.col)
+            ];
 
     });
 
     if (completed) {
+
+        gameCompleted = true;
 
         stopTimer();
 
@@ -370,6 +459,8 @@ function startTimer() {
 function stopTimer() {
 
     clearInterval(timerInterval);
+
+    timerInterval = null;
 
 }
 
