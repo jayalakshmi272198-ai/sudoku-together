@@ -680,4 +680,5 @@ function generateRoomCode() {
 
     return code;
 }
+
 console.log("Test room code:", generateRoomCode());
